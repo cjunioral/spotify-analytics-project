@@ -1,0 +1,18 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Arquivos de configuração local e chaves de segurança
+.env
+*.json
+!dbt_project.yml # Exceção: quero salvar arquivos de config do dbt, mas não chaves
+
+# Arquivo específico da sua chave do Google (se você salvou com esse nome)
+gcp-credentials.json
+
+# dbt logs e artefatos locais
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/target/
+dbt_project/profiles.yml
