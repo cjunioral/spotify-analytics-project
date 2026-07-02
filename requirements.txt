@@ -1,0 +1,6 @@
+spotipy==2.23.0
+google-cloud-bigquery==3.18.0
+pandas==2.2.0
+pyarrow==15.0.0
+faker==22.0.0
+python-dotenv==1.0.1
