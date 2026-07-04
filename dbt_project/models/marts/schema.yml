@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_user
+    description: "Dimensão contendo o cadastro e o plano de assinaturas dos usuários."
+    columns:
+      - name: user_id
+        description: "Chave primária do usuário."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_track
+    description: "Dimensão consolidada do catálogo musical (Música, Álbum e Artista)."
+    columns:
+      - name: track_id
+        description: "Chave primária da música."
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_streams
+    description: "Tabela fato com o log individual de cada reprodução (stream)."
+    columns:
+      - name: stream_id
+        description: "Chave primária do evento de stream."
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Chave estrangeira mapeando para dim_user."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_user')
+              field: user_id
+      - name: track_id
+        description: "Chave estrangeira mapeando para dim_track."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_track')
+              field: track_id
