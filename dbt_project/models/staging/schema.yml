@@ -2,9 +2,10 @@ version: 2
 
 sources:
   - name: spotify_raw
-    database: "{{ env_var('GCP_PROJECT_ID', 'spotify-analytics-portfolio') }}" # Busca do ambiente ou usa o padrão
+    database: "{{ env_var('GCP_PROJECT_ID', 'spotify-analytics-portfolio') }}"
     schema: raw
-    loaded_at_field: extracted_at # Para controle de freshness futuro
+    config:
+      loaded_at_field: extracted_at
     tables:
       - name: raw_artists
       - name: raw_albums

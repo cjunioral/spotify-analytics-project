@@ -32,12 +32,14 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_user')
-              field: user_id
+              arguments:
+                to: ref('dim_user')
+                field: user_id
       - name: track_id
         description: "Chave estrangeira mapeando para dim_track."
         tests:
           - not_null
           - relationships:
-              to: ref('dim_track')
-              field: track_id
+              arguments:
+                to: ref('dim_track')
+                field: track_id
