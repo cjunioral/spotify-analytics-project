@@ -1,4 +1,10 @@
-
-target/
-dbt_packages/
+# Logs e Cache
 logs/
+.cache/
+dbt_project/logs/
+dbt_project/target/
+dbt_project/dbt_packages/
+
+# Arquivos temporarios do Windows/Mac
+.DS_Store
+Thumbs.db
