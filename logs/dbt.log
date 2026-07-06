@@ -27,3 +27,33 @@ Happy modeling!
 [0m20:52:07.990389 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A28C478440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A28C453680>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A28BE42C30>]}
 [0m20:52:07.990389 [debug] [MainThread]: Flushing usage events
 [0m20:52:08.892355 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:09:57.106098 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027045B161B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000270447E73E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000270447E6E40>]}
+
+
+============================== 16:09:57.112134 | 563c2da0-0b6d-4f04-873e-41d893986623 ==============================
+[0m16:09:57.112134 [info ] [MainThread]: Running with dbt=1.11.12
+[0m16:09:57.113133 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\cicer\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'invocation_command': 'dbt run', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m16:09:57.113133 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\projects\spotify-analytics\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:09:57.115134 [debug] [MainThread]: Command `dbt run` failed at 16:09:57.115134 after 0.25 seconds
+[0m16:09:57.116143 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027045ADFE00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000270447E6E40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000270447E73E0>]}
+[0m16:09:57.117135 [debug] [MainThread]: Flushing usage events
+[0m16:09:58.130865 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:46:41.212489 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A16A7E0200>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A16D462C30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A16DE6FF80>]}
+
+
+============================== 01:46:41.220494 | f19dcffe-39f3-4cc6-a977-897814a30ce1 ==============================
+[0m01:46:41.220494 [info ] [MainThread]: Running with dbt=1.11.12
+[0m01:46:41.220494 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\cicer\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt test', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m01:46:41.221500 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\projects\spotify-analytics\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m01:46:41.223506 [debug] [MainThread]: Command `dbt test` failed at 01:46:41.222500 after 0.31 seconds
+[0m01:46:41.223506 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A16E03DE50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A16DE6FF80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A167FD2FC0>]}
+[0m01:46:41.224517 [debug] [MainThread]: Flushing usage events
+[0m01:46:42.204824 [debug] [MainThread]: An error was encountered while trying to flush usage events
