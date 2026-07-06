@@ -12,11 +12,11 @@ aggregated as (
         round(sum(ms_played) / 60000, 2) as total_minutes_played,
         
         -- Conta quantas vezes o usuário trocou de música com menos de 30 segundos (simulando um "skip")
-        count(distinct case when ms_played < 30000 then stream_id end) as count_skips,
+        count(distinct case when ms_played < 60000 then stream_id end) as count_skips,
         
-        -- Dispositivos mais utilizados no dia por aquele usuário
-        count(distinct case when device_type = 'mobile' then stream_id end) as mobile_streams,
-        count(distinct case when device_type = 'desktop' then stream_id end) as desktop_streams
+        -- Dispositivos mais utilizados no dia por aquele usuário (Ajustado com LOWER)
+        count(distinct case when lower(device_type) = 'mobile' then stream_id end) as mobile_streams,
+        count(distinct case when lower(device_type) = 'desktop' then stream_id end) as desktop_streams
     from streams
     group by 1, 2
 )
