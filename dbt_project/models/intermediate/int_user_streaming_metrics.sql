@@ -11,7 +11,7 @@ aggregated as (
         -- Transforma milissegundos acumulados em minutos ouvidos no dia
         round(sum(ms_played) / 60000, 2) as total_minutes_played,
         
-        -- Conta quantas vezes o usuário trocou de música com menos de 30 segundos (simulando um "skip")
+        -- Conta quantas vezes o usuário trocou de música com menos de 60 segundos (simulando um "skip")
         count(distinct case when ms_played < 60000 then stream_id end) as count_skips,
         
         -- Dispositivos mais utilizados no dia por aquele usuário (Ajustado com LOWER)

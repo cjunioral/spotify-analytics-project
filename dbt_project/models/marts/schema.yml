@@ -9,6 +9,14 @@ models:
         tests:
           - unique
           - not_null
+      - name: subscription_plan
+        description: "Plano de assinatura do usuário."
+        tests:
+          - not_null
+      - name: country_code
+        description: "País do usuário."
+        tests:
+          - not_null
 
   - name: dim_track
     description: "Dimensão consolidada do catálogo musical (Música, Álbum e Artista)."
@@ -18,6 +26,14 @@ models:
         tests:
           - unique
           - not_null
+      - name: duration_ms
+        description: "Duração da faixa em milissegundos."
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
 
   - name: fact_streams
     description: "Tabela fato com o log individual de cada reprodução (stream)."
@@ -43,3 +59,29 @@ models:
               arguments:
                 to: ref('dim_track')
                 field: track_id
+      - name: ms_played
+        description: "Milissegundos reproduzidos no evento de stream."
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+
+  - name: fact_user_daily_metrics
+    description: "Tabela fato com métricas de streaming agregadas por usuário e dia."
+    columns:
+      - name: user_id
+        description: "Chave estrangeira mapeando para dim_user."
+        tests:
+          - not_null
+      - name: stream_date
+        description: "Data das métricas agregadas."
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - user_id
+              - stream_date

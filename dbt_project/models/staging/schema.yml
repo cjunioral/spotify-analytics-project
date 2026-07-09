@@ -12,3 +12,137 @@ sources:
       - name: raw_tracks
       - name: raw_users
       - name: raw_streams
+
+models:
+  - name: stg_artists
+    description: "Catálogo de artistas."
+    columns:
+      - name: artist_id
+        description: "Chave primária do artista."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_albums
+    description: "Catálogo de álbuns."
+    columns:
+      - name: album_id
+        description: "Chave primária do álbum."
+        tests:
+          - unique
+          - not_null
+      - name: artist_id
+        description: "Chave estrangeira para o artista do álbum."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_artists')
+                field: artist_id
+
+  - name: stg_tracks
+    description: "Catálogo de faixas."
+    columns:
+      - name: track_id
+        description: "Chave primária da faixa."
+        tests:
+          - unique
+          - not_null
+      - name: album_id
+        description: "Chave estrangeira para o álbum da faixa."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_albums')
+                field: album_id
+      - name: artist_id
+        description: "Chave estrangeira para o artista da faixa."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_artists')
+                field: artist_id
+      - name: duration_ms
+        description: "Duração da faixa em milissegundos."
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+      - name: popularity
+        description: "Índice de popularidade da faixa (0-100)."
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
+
+  - name: stg_users
+    description: "Cadastro de usuários."
+    columns:
+      - name: user_id
+        description: "Chave primária do usuário."
+        tests:
+          - unique
+          - not_null
+      - name: subscription_plan
+        description: "Plano de assinatura do usuário."
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "Free"
+                  - "Premium Individual"
+                  - "Premium Duo"
+                  - "Premium Family"
+
+  - name: stg_streams
+    description: "Log individual de cada reprodução (stream)."
+    columns:
+      - name: stream_id
+        description: "Chave primária do evento de stream."
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Chave estrangeira para o usuário que ouviu a faixa."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: track_id
+        description: "Chave estrangeira para a faixa reproduzida."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_tracks')
+                field: track_id
+      - name: streamed_at
+        description: "Timestamp da reprodução."
+        tests:
+          - not_null
+      - name: ms_played
+        description: "Milissegundos reproduzidos no evento de stream."
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: device_type
+        description: "Tipo de dispositivo usado na reprodução."
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "mobile"
+                  - "desktop"
+                  - "smart_tv"
+                  - "speaker"
